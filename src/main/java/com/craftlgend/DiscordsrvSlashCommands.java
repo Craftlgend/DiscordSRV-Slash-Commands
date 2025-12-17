@@ -28,7 +28,8 @@ import github.scarsz.discordsrv.dependencies.jda.api.interactions.commands.build
 public final class DiscordsrvSlashCommands extends JavaPlugin implements Listener, SlashCommandProvider {
     FileConfiguration config = this.getConfig();
 
-    public List<String> adminRoles = config.getStringList("admin-roles");
+    public List<String> adminRoles = config.getStringList("admin-roles");// TODO: Remove filertering with Discord Roles
+                                                                         // completely
 
     // #region Command Toggles
     public boolean vanillaCommands = config.getBoolean("vanilla-commands");
@@ -104,14 +105,32 @@ public final class DiscordsrvSlashCommands extends JavaPlugin implements Listene
                                                                 new Choice("through", "through"),
                                                                 new Choice("until", "until")),
                                                 new OptionData(OptionType.STRING, "advancement",
-                                                        "The advancement to grant/revoke"))// TODO: Add autocomplete and selection
+                                                        "The advancement to grant/revoke"))// TODO: Add autocomplete and
+                                                                                           // selection
                                         .setDefaultEnabled(false)))));
+            }
+            if (attribute) {//FIXME: Command not clean
+                Commands.addAll(new HashSet<>(Arrays.asList(
+                        new PluginSlashCommand(this, new CommandData("attribute", "Used to change or read attributes.")
+                                .addOptions(new OptionData(OptionType.STRING, "target", "The target player", true),
+                                        new OptionData(OptionType.STRING, "attribute",
+                                                "The attribute to change or read", true),//TODO: Add autocomplete and selection
+                                        new OptionData(OptionType.STRING, "operation",
+                                                "The operation to perform", true)
+                                                .addChoices(
+                                                        new Choice("base", "base"),
+                                                        new Choice("get", "get"),
+                                                        new Choice("modifier", "modifier")),
+                                        new OptionData(OptionType.STRING, "command", "The Command to perform",
+                                                true))//TODO: Add autocomplete and selection
+                                .setDefaultEnabled(false)))));
             }
         }
         return Commands;
     }
-    //#endregion
-    //#region Command Implementations
+
+    // #endregion
+    // #region Command Implementations
     @SlashCommand(path = "advancement", deferReply = true)
     public void advancement(SlashCommandEvent ctx) {
         String action = Objects.requireNonNull(ctx.getOption("action")).getAsString();
@@ -191,6 +210,30 @@ public final class DiscordsrvSlashCommands extends JavaPlugin implements Listene
                 ctx.getHook().sendMessageFormat("All advancements granted to %1$s", target).setEphemeral(true).queue();
             }
         }
+    }
+
+    @SlashCommand(path = "attribute", deferReply = true)
+    public void attribute(SlashCommandEvent ctx) {
+        String target = Objects.requireNonNull(ctx.getOption("target")).getAsString();
+        String attribute = Objects.requireNonNull(ctx.getOption("attribute")).getAsString();
+        String operation = Objects.requireNonNull(ctx.getOption("operation")).getAsString();
+        String command = Objects.requireNonNull(ctx.getOption("command")).getAsString();
+
+        List<String> roles = adminRoles;
+        roles.addAll(vanillaCommandsOverride);
+        roles.addAll(attributeOverride);
+        if (!hasRequiredRole(ctx.getMember(), roles)) {
+            ctx.getHook().sendMessage("You do not have permission to use this command.").setEphemeral(true).queue();
+            return;
+        }
+
+        if (Bukkit.getPlayer(target) == null) {
+            ctx.getHook().sendMessage("The specified player is not online.").setEphemeral(true).queue();
+            return;
+        }
+        Bukkit.getScheduler().runTask(this, () -> Bukkit.getServer().dispatchCommand(Bukkit.getConsoleSender(), String.format("/attribute %1$s %2$s %3$s %4$s", target, attribute, operation, command)));
+
+        ctx.getHook().sendMessageFormat("Attribute given to %1$s", target).setEphemeral(true).queue();
     }
     //#endregion
 
