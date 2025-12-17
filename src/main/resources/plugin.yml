@@ -1,4 +1,7 @@
-name: DiscordSRV Slash Commands
+name: DiscordSRV-Slash-Commands
 version: '1.0-SNAPSHOT'
 main: com.craftlgend.DiscordsrvSlashCommands
 api-version: '1.21'
+depend: [DiscordSRV]
+authors: [CraftLgend]
+description: Adds Slash Command support to DiscordSRV.
