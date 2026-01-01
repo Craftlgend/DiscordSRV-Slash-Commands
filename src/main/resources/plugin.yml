@@ -1,5 +1,5 @@
 name: DiscordSRV-Slash-Commands
-version: '1.0-SNAPSHOT'
+version: ${version}
 main: com.craftlgend.DiscordsrvSlashCommands
 api-version: '1.21'
 depend: [DiscordSRV]
