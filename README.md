@@ -6,6 +6,7 @@ This Plugin adds multiple Slash Commands to Discord with a completely customizab
 - [Config Setup](#config-setup)
 - [All added Commands](#a-list-of-all-added-commands)
 - [Development Progress](#development-progress)
+- [Release Timeline](#release-timeline)
 <br>
 <br>
 <br>

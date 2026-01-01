@@ -1,9 +1,12 @@
 # DiscordSRV Slash Commands Setup
-ConfigVersion: "1.0-SNAPSHOT"
+ConfigVersion: "${version}"
 # Minecraft Admin Role
 # This role has access to all commands and features, if not overridden by other settings.
-# e.g. admin-role:["Admin","Moderator"]
-admin-roles: ["Owner"]
+# e.g. admin-roles:
+#      - Owner
+#      - Moderator
+admin-roles:
+- Owner
 
 # Commands
 # Enable or disable specific slash commands.
