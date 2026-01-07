@@ -115,7 +115,7 @@ allows everyone to use the playerlist command
 | ------- | ----------------| ------------- | - |
 | /advancement | <center><font color="gree">Done|<center><font color="gree">Done|Add advancement autocompletete|
 | /attribute |<center><font color="orange">in Progress|<center><font color="gree">Done|Command working but structure not clean|
-| /ban |<center><font color="gree">Done|<center>||
+| /ban |<center><font color="gree">Done|<center><font color="gree">Done||
 | /ban-ip |<center>|<center>||
 | /banlist |<center>|<center>||
 | /bossbar |<center>|<center>||
